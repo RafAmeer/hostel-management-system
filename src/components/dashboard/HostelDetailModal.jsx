@@ -24,6 +24,7 @@ function HostelDetailModal({
   residence,
   rooms,
   roomGenders = {},
+  studentGender,
   bookingRoomId,
   bookingLocked = false,
   lockedLabel,
@@ -260,7 +261,8 @@ function HostelDetailModal({
                     {floorRooms.map((room) => {
                       const key = room.id ?? room.room_number;
                       const full = (room.occupied_count ?? 0) >= (room.capacity ?? 1);
-                      const gender = room.gender ?? roomGenders[room.id];
+                      const gender = room.gender || roomGenders[room.id];
+                      const wrongGender = Boolean(gender && studentGender && gender !== studentGender);
                       const isBookingThis = bookingRoomId === key;
                       return (
                         <div key={key} className="room-card room-card--modal">
@@ -279,10 +281,18 @@ function HostelDetailModal({
                           <button
                             type="button"
                             className="primary-btn"
-                            disabled={full || isBookingThis || bookingLocked}
+                            disabled={full || isBookingThis || bookingLocked || wrongGender}
                             onClick={() => onBook(room, { residence, floor: selectedFloor })}
                           >
-                            {full ? "Full" : isBookingThis ? "Requesting…" : bookingLocked ? lockedLabel ?? "You have a request" : "Request booking"}
+                            {full
+                              ? "Full"
+                              : wrongGender
+                              ? gender === "female" ? "Female only" : "Male only"
+                              : isBookingThis
+                              ? "Requesting…"
+                              : bookingLocked
+                              ? lockedLabel ?? "You have a request"
+                              : "Request booking"}
                           </button>
                         </div>
                       );

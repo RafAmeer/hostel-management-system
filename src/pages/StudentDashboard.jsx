@@ -275,7 +275,7 @@ function StudentDashboard({ user, onLogout }) {
           />
         );
       case "bookings":
-        return <BookingsTab bookings={bookings} userId={studentId} />;
+        return <BookingsTab bookings={bookings} userId={studentId} onChanged={() => loadAll(true)} />;
       case "complaints":
         return (
           <ComplaintsTab

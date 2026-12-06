@@ -125,10 +125,17 @@ function RoomsTab({
       setMessage(liveBookingText);
       return;
     }
-    const occupantGender = room.mock ? room.gender : roomGenders[room.id];
-    if (occupantGender && studentGender && occupantGender !== studentGender) {
+    // A room's own gender (set by the warden, or on placeholder rooms) wins.
+    // The occupant lookup is only a fallback for rooms with no gender set —
+    // students can only read their own bookings, so it's usually empty.
+    const roomGender = room.gender || roomGenders[room.id];
+    if (roomGender && !studentGender) {
+      setMessage("Please add your gender in your profile before booking a room.");
+      return;
+    }
+    if (roomGender && roomGender !== studentGender) {
       setMessage(
-        `Room ${room.room_number} already has ${GENDER_LABEL[occupantGender] ?? occupantGender} students — rooms can't mix genders.`
+        `Room ${room.room_number} is for ${GENDER_LABEL[roomGender] ?? roomGender} students only — rooms can't mix genders.`
       );
       return;
     }
@@ -260,6 +267,7 @@ function RoomsTab({
           residence={openResidence}
           rooms={roomsForResidence(rooms, openResidence.id)}
           roomGenders={roomGenders}
+          studentGender={studentGender}
           bookingRoomId={bookingRoomId}
           bookingLocked={Boolean(liveBooking) || !financeVerified || notEligible}
           lockedLabel={!financeVerified ? "Awaiting Finance" : notEligible ? "Not eligible" : undefined}
