@@ -86,13 +86,32 @@ DormSphere uses one calm, **natural** look across every side of the app.
 - Update the status (Pending → In Progress → Completed) and add remarks
 - View completed work history
 
+## Screenshots
+
+**Student**: frosted glass over the hostel photos
+
+<p align="center">
+  <img src="docs/screenshots/student-home.jpg" alt="Student Home with emergency alert, payment reminder and room card" width="410" />
+  <img src="docs/screenshots/student-rooms.jpg" alt="Student room booking, choosing a hostel" width="410" />
+</p>
+
+**Warden**: clean admin console, in dark and light mode
+
+<p align="center">
+  <img src="docs/screenshots/warden-overview.jpg" alt="Warden overview dashboard (dark mode)" width="410" />
+  <img src="docs/screenshots/warden-overview-light.jpg" alt="Warden overview dashboard (light mode)" width="410" />
+</p>
 <p align="center">
   <img src="docs/screenshots/warden-occupancy.jpg" alt="Warden occupancy view" width="410" />
   <img src="docs/screenshots/warden-curfew.jpg" alt="Warden curfew monitoring" width="410" />
 </p>
+
+**Finance & mobile**
+
 <p align="center">
   <img src="docs/screenshots/finance-payments.jpg" alt="Finance outstanding balances" width="410" />
-  <img src="docs/screenshots/sign-in-mobile.jpg" alt="Mobile sign-in" width="200" />
+  <img src="docs/screenshots/sign-in-mobile.jpg" alt="Mobile sign-in" width="196" />
+  <img src="docs/screenshots/student-mobile.jpg" alt="Student Home on a phone with the bottom tab bar" width="196" />
 </p>
 <p align="center"><sub>Screenshots use sample data.</sub></p>
 
