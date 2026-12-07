@@ -60,6 +60,10 @@ const IDLE_WARNING_MS = 60 * 1000;
 // session is kept in sessionStorage (see lib/supabaseClient.js).
 const AWAY_LOGOUT_MS = 10 * 60 * 1000; // 10 minutes
 
+// SHOWCASE SWITCH: false turns off BOTH automatic sign-outs above (idle and
+// away), so nobody gets logged out mid-demo. Set back to true afterwards.
+const TIMEOUTS_ENABLED = false;
+
 // Reads the signed-in user's role from `profiles`. Assumes a `role` text
 // column on `profiles` with values "student" | "warden" | "finance" |
 // "technician" — run this once in the Supabase SQL editor if it isn't
@@ -545,7 +549,7 @@ function MainApp() {
   };
 
   const { secondsLeft, stayActive } = useIdleTimeout({
-    enabled: Boolean(user),
+    enabled: TIMEOUTS_ENABLED && Boolean(user),
     idleMs: IDLE_TIMEOUT_MS,
     warnMs: IDLE_WARNING_MS,
     onTimeout: handleIdleTimeout,
@@ -553,7 +557,7 @@ function MainApp() {
 
   // Leaving the site for 10 minutes or more also signs the user out.
   useAwayLogout({
-    enabled: Boolean(user),
+    enabled: TIMEOUTS_ENABLED && Boolean(user),
     awayMs: AWAY_LOGOUT_MS,
     onTimeout: handleIdleTimeout,
   });

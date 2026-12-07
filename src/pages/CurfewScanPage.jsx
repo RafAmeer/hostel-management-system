@@ -24,7 +24,7 @@ import { RESIDENCES } from "../data/residences";
 // the phone's GPS is off/blocked, and the server skips the hostel location
 // check. Set back to false (here AND in supabase/functions/curfew-scan/index.ts)
 // before the showcase / real use.
-const SKIP_LOCATION_CHECK = true;
+const SKIP_LOCATION_CHECK = false;
 
 const RETURN_TO_LOGIN_MS = 3500;
 

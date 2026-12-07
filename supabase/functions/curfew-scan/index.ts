@@ -42,7 +42,7 @@ function distanceMeters(lat1: number, lon1: number, lat2: number, lon2: number) 
 // showcase / real use:
 //   supabase functions deploy curfew-scan --no-verify-jwt
 // (Must match SKIP_LOCATION_CHECK in src/pages/CurfewScanPage.jsx.)
-const SKIP_LOCATION_CHECK = true;
+const SKIP_LOCATION_CHECK = false;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
